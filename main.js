@@ -263,9 +263,7 @@ function frame(now){
     if(A.mode==='sky') A.sky.down(p.x,p.y);
     else if(A.cur&&A.cur.inst.down) A.cur.inst.down(p.x,p.y);
   });
-    
-    else if(A.cur&&A.cur.inst.down) A.cur.inst.down(p.x,p.y);
-  });
+
   window.addEventListener('pointermove',e=>{
     const p=A.pos(e);
     A.pointer.x=p.x; A.pointer.y=p.y;
