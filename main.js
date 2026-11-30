@@ -9,6 +9,7 @@ A.setupCanvases = ()=>{
   for(const id of ['view','grain']){
     const cv=A.$('#'+id);
     cv.width=Math.round(A.W*dpr); cv.height=Math.round(A.H*dpr);
+    cv.style.width=A.W+'px'; cv.style.height=A.H+'px';   /* element size == coordinate system */
     const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
     if(id==='view') A.g=g; else A.g2=g;
   }
