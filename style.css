@@ -84,8 +84,11 @@ body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-se
 /* ---------- tray ---------- */
 #tray{position:fixed; z-index:15; top:0; right:0; bottom:0; width:min(330px,88vw); background:rgba(8,11,19,.94); border-left:1px solid var(--line); transform:translateX(105%); transition:transform .35s ease; padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; backdrop-filter:blur(8px);}
 #tray.on{transform:none;}
-#tray-head{font-size:clamp(11px,2vmin,13px); letter-spacing:.14em; color:var(--gold);}
+#tray-head{position:relative; padding-right:38px; font-size:clamp(11px,2vmin,13px); letter-spacing:.14em; color:var(--gold);}
 #tray-head span{color:var(--dim); letter-spacing:.02em;}
+#tray-close{position:absolute; top:-6px; right:-10px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; background:rgba(10,14,26,.55); border:1px solid var(--line); border-radius:999px; color:var(--ink); font:inherit; font-size:15px; line-height:1; cursor:pointer;}
+#tray-close:hover{background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.3);}
+#tray-close:active{transform:scale(.94);}
 #tray-rows{flex:1; overflow-y:auto; margin-top:10px;}
 .trow{display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.06);}
 .trow .sw{width:11px; height:11px;}

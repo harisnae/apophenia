@@ -278,6 +278,7 @@ A.page = (html,opts={})=>{
 };
 A._openPage = ()=>{
   const q=A._pq.shift(); if(!q) return;
+  const tr=A.$('#tray'); if(tr) tr.classList.remove('on');
   A.ui++;
   const ov=A.$('#overlay');
   ov.innerHTML=`<div class="page">${q.html}<div class="page-actions">${

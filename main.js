@@ -252,13 +252,18 @@ function frame(now){
   A.setupCanvases(); A.buildTray(); A.hud(); A.checkEnding(); A.checkCompletion();
 
   const view=A.$('#view');
-  view.addEventListener('pointerdown',e=>{
+  
+    view.addEventListener('pointerdown',e=>{
     if(e.pointerType==='touch')A.touch=true;
     A.audioInit(); const p=A.pos(e);
     A.pointer.x=p.x; A.pointer.y=p.y; A.pointer.lx=p.x; A.pointer.ly=p.y;
     A.pointer.down=true; A.pointer.cx=e.clientX; A.pointer.cy=e.clientY;
+    if(A.$('#tray').classList.contains('on')){ A.toggleTray(); return; }   /* tap outside closes the pool */
     if(A.ui||A.trans.dir) return;
     if(A.mode==='sky') A.sky.down(p.x,p.y);
+    else if(A.cur&&A.cur.inst.down) A.cur.inst.down(p.x,p.y);
+  });
+    
     else if(A.cur&&A.cur.inst.down) A.cur.inst.down(p.x,p.y);
   });
   window.addEventListener('pointermove',e=>{
@@ -278,7 +283,8 @@ function frame(now){
     A._rt=setTimeout(()=>A.setupCanvases(),150);
   });
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) last=performance.now(); });
-  window.addEventListener('keydown',e=>{
+    window.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&A.mode==='sky'&&!A.ui&&A.$('#tray').classList.contains('on')){ A.toggleTray(); return; }
     if(e.key==='Escape'&&A.mode==='ex'&&!A.ui&&!A.trans.dir) A.exitExercise();
     if((e.key==='p'||e.key==='P')&&A.lucidity()>=1&&!A.ui) A.toggleTray();
     if((e.key==='j'||e.key==='J')&&A.lucidity()>=1&&!A.ui) A.openJournal();
@@ -287,6 +293,7 @@ function frame(now){
 
   A.$('#btn-exit').onclick=()=>{ if(!A.ui&&!A.trans.dir) A.exitExercise(); };
   A.$('#btn-tray').onclick=()=>A.toggleTray();
+  A.$('#tray-close').onclick=()=>A.toggleTray();
   A.$('#btn-journal').onclick=()=>{ if(!A.ui) A.openJournal(); };
   A.$('#btn-settings').onclick=()=>{ if(!A.ui) A.openSettings(); };
   let arm=0;
