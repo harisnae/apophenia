@@ -211,6 +211,7 @@ zero, and maps your bias.
 **What it tells.** It was planted once; you grew the rest. The Mirror is the
 thesis in miniature and the game's purest trick — the one constellation that
 ends by proving, with your own numbers, that you manufactured the
+coincidence. What looks back had your attention in it, weighed.
 
 ---
 
@@ -243,7 +244,7 @@ Source to "Deploy from a branch" with branch `main` and folder `/ (root)`.
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE).
-Copyright (c) 2025 Haris Naeem.
+Copyright (c) 2026 Haris Naeem.
 
 ## Acknowledgment
 
