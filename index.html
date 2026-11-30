@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#04050a">
+<title>APOPHENIA — the open sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="view"></canvas>
+<canvas id="grain"></canvas>
+
+<div id="hud">
+  <div id="hud-tl">
+    <button id="btn-exit" class="btn icon" title="return to the sky">&#8592;</button>
+    <div id="loc">
+      <div id="loc-name">THE OPEN SKY</div>
+      <div id="loc-field">every star is reachable &middot; nothing is locked</div>
+    </div>
+  </div>
+  <div id="hud-tr">
+    <div id="lucidity">lucidity &middot; the dream</div>
+    <div id="tally">0 events witnessed</div>
+    <div id="overload-wrap" title="unacknowledged material"><div id="overload-fill"></div></div>
+  </div>
+  <div id="brief"></div>
+  <button id="btn-tray" class="btn">the pool</button>
+  <button id="btn-journal" class="btn subtle">the correspondence</button>
+  <button id="btn-settings" class="btn subtle">settings</button>
+  <button id="btn-reset" class="btn subtle">begin anew</button>
+</div>
+
+<div id="tray">
+  <div id="tray-head">THE FRAGMENT POOL<span> &middot; your subconscious, weighed</span></div>
+  <div id="tray-rows"></div>
+  <div id="tray-foot">the world samples these weights every spawn</div>
+</div>
+
+<div id="tip"></div>
+<div id="toast"></div>
+<div id="overlay"></div>
+
+<noscript><div style="color:#dfe6f3;font-family:sans-serif;padding:2rem">This dream requires JavaScript.</div></noscript>
+
+<script src="engine.js"></script>
+<script src="sky.js"></script>
+<script src="exercises.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
