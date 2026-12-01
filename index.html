@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04050a">
+<meta name="description" content="APOPHÄNIE — ein Browser-Kunstspiel über die Muster, die du in der Welt findest, und die Tatsache, dass du sie selbst hergestellt hast. Sieben Sternbilder, dreiundzwanzig kleine Welten, ein offener Himmel.">
+<title>APOPHÄNIE — der offene Himmel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z' fill='%23ffd76b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="view"></canvas>
+<canvas id="grain"></canvas>
+
+<div id="hud">
+  <div id="hud-tl">
+    <button id="btn-exit" class="btn icon" title="zurück zum Himmel">&#8592;</button>
+    <div id="loc">
+      <div id="loc-name">DER OFFENE HIMMEL</div>
+      <div id="loc-field">jeder Stern ist erreichbar &middot; nichts ist verschlossen</div>
+    </div>
+  </div>
+  <div id="hud-tr">
+    <div id="lucidity">Klarheit &middot; der Traum</div>
+    <div id="tally">0 Ereignisse bezeugt</div>
+    <div id="progress">0 von 23 Sternen gesehen</div>
+    <div id="overload-wrap" title="nicht anerkanntes Material"><div id="overload-fill"></div></div>
+  </div>
+  <div id="brief"></div>
+  <button id="btn-tray" class="btn">das Becken</button>
+  <button id="btn-journal" class="btn subtle">der Briefwechsel</button>
+  <button id="btn-settings" class="btn subtle">Einstellungen</button>
+  <button id="btn-reset" class="btn subtle">von vorn beginnen</button>
+</div>
+
+<div id="tray">
+  <div id="tray-head"><span id="tray-title">DAS FRAGMENTBECKEN</span><span id="tray-sub"> &middot; dein Unterbewusstes, gewogen</span><button id="tray-close" aria-label="das Becken schließen" title="das Becken wegklappen">&times;</button></div>
+  <div id="tray-rows"></div>
+  <div id="tray-foot">die Welt zieht bei jedem Spawn aus diesen Gewichten</div>
+</div>
+
+<div id="tip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="overlay" role="dialog" aria-modal="true"></div>
+
+<noscript><div style="color:#dfe6f3;font-family:sans-serif;padding:2rem">Dieser Traum braucht JavaScript.</div></noscript>
+
+<script src="engine.js"></script>
+<script src="lang.js"></script>
+<script src="sky.js"></script>
+<script src="exercises.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
